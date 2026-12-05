@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:tailwind_breakpoints/tailwind_breakpoints.dart';
+import 'package:tarkeez/core/app/dependency_injection.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
+import 'package:tarkeez/core/services/connectivity_service.dart';
 import 'package:tarkeez/core/shared_files/buttons/disclaimer_text_button.dart';
 import 'package:tarkeez/core/shared_files/buttons/primary_button.dart';
 import 'package:tarkeez/core/shared_files/cubits/premium_cubit.dart';
@@ -29,6 +33,30 @@ class SubscriptionPage extends StatefulWidget {
 
 class _SubscriptionPageState extends State<SubscriptionPage> {
   PricingPlanType _selectedPricingPlanType = PricingPlanType.regularDeal;
+
+  final _connectivity = getIt<ConnectivityService>();
+  bool _isOnline = true;
+  late final StreamSubscription<bool> _connectivitySub;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkConnection();
+    _connectivitySub = _connectivity.onlineChanges.listen(
+      (online) => setState(() => _isOnline = online),
+    );
+  }
+
+  @override
+  void dispose() {
+    _connectivitySub.cancel();
+    super.dispose();
+  }
+
+  Future<void> _checkConnection() async {
+    final online = await _connectivity.isOnline;
+    if (mounted) setState(() => _isOnline = online);
+  }
 
   String _saveText(Map<String, ProductDetails>? products, PricingPlan plan) {
     final monthly = products?[pricingPlans.first.productId]?.rawPrice;
@@ -72,6 +100,13 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         }
       },
       builder: (context, state) {
+        if (!_isOnline) {
+          return NoInternetPage(
+            title: 'Go premium',
+            actions: [ActionPageIcon(iconPath: AssetPaths.medal)],
+          );
+        }
+
         // If the chosen plan became blocked, fall back to the first plan that is open.
         final available = pricingPlans.where(
           (plan) => !state.blocked.contains(plan.productId),
@@ -85,12 +120,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           selectedPlan.productId,
         );
 
-        return NoInternetPage(
-          title: 'Go premium',
-          actions: [ActionPageIcon(iconPath: AssetPaths.medal)],
-        );
-
-        StandAlonePageOuterStructure(
+        return StandAlonePageOuterStructure(
           title: 'Go premium',
           actions: [ActionPageIcon(iconPath: AssetPaths.medal)],
 
