@@ -75,7 +75,9 @@ class FeedbackPage extends StatelessWidget {
             backgroundColorLeft: AppTheme.red,
             onPressed: () async {
               await launchUrl(
-                Uri.parse('https://forms.gle/SiYznKHjdeCtEQ5x9'),
+                Uri.parse(
+                  'https://docs.google.com/forms/d/e/1FAIpQLSfSFyEJTD_FHZfH6if_CaFGhefO3HgiZ5he9QaVm038oeUSNQ/viewform?usp=publish-editor',
+                ),
                 mode: .externalApplication,
               );
             },
@@ -141,8 +143,8 @@ class FeedbackPage extends StatelessWidget {
           begin: .topLeft,
           end: .bottomRight,
           colors: [
-            AppTheme.fireTone.withValues(alpha: .1),
             AppTheme.lightningGold.withValues(alpha: .1),
+            AppTheme.fireTone.withValues(alpha: .1),
           ],
         ),
         borderRadius: ContainerDesignUtils.allRadius,
@@ -180,9 +182,16 @@ class FeedbackPage extends StatelessWidget {
           const SizedBox(height: 24),
           PrimaryButton(
             title: 'Review link',
-            onPressed: () {},
-            backgroundColorLeft: AppTheme.fireTone,
-            backgroundColorRight: AppTheme.secondary,
+            onPressed: () async {
+              await launchUrl(
+                Uri.parse(
+                  'https://play.google.com/store/apps/details?id=dev.sardaar.tarkeez&reviewId=0',
+                ),
+                mode: .externalApplication,
+              );
+            },
+            backgroundColorRight: AppTheme.fireTone,
+            backgroundColorLeft: AppTheme.secondary,
           ),
           const SizedBox(height: 8),
         ],
