@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tarkeez/core/database/local_database.dart';
 import 'package:tarkeez/core/services/auth_session_service.dart';
 import 'package:tarkeez/core/services/connectivity_service.dart';
+import 'package:tarkeez/core/services/review_service.dart';
 import 'package:tarkeez/core/services/sound_service.dart';
 import 'package:tarkeez/core/services/sync_service.dart';
 import 'package:tarkeez/core/shared_files/cubits/app_update_cubit.dart';
@@ -60,6 +61,7 @@ Future<void> injectDependencies() async {
   );
 
   // ── Sync ─────────────────────────────────────────────────────────────
+  getIt.registerLazySingleton<ReviewService>(() => ReviewService());
   getIt.registerLazySingleton<ConnectivityService>(ConnectivityService.new);
 
   getIt.registerLazySingleton<SyncRemoteSource>(

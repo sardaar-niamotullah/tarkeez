@@ -1,7 +1,7 @@
-// lib/core/app/app_providers.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tarkeez/core/app/dependency_injection.dart';
+import 'package:tarkeez/core/services/review_service.dart';
 import 'package:tarkeez/core/services/session_live_activity_service.dart';
 import 'package:tarkeez/core/services/session_notification_service.dart';
 import 'package:tarkeez/core/services/sound_service.dart';
@@ -82,6 +82,10 @@ class AppProviders extends StatelessWidget {
                 // SQLite, so swap the live part for the saved rows.
                 daily.add(DailyRollupLiveStopped());
                 projects.add(ProjectRollupLiveStopped());
+
+                if (state is SessionLoaded && state.isEntered) {
+                  getIt<ReviewService>().onSessionSaved();
+                }
               }
             },
           ),
