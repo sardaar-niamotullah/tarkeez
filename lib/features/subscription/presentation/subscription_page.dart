@@ -12,6 +12,7 @@ import 'package:tarkeez/core/shared_files/widgets/stand_alone_page_outer_structu
 import 'package:tarkeez/core/theme/theme.dart';
 import 'package:tarkeez/core/utils/sliver_scroll_max_width_box.dart';
 import 'package:tarkeez/core/utils/text_utils.dart';
+import 'package:tarkeez/features/others/no_internet/presentation/no_internet_page.dart';
 import 'package:tarkeez/features/subscription/cubit/subscription_cubit.dart';
 import 'package:tarkeez/features/subscription/cubit/subscription_state.dart';
 import 'package:tarkeez/features/subscription/data/models/pricing_plan.dart';
@@ -84,7 +85,12 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           selectedPlan.productId,
         );
 
-        return StandAlonePageOuterStructure(
+        return NoInternetPage(
+          title: 'Go premium',
+          actions: [ActionPageIcon(iconPath: AssetPaths.medal)],
+        );
+
+        StandAlonePageOuterStructure(
           title: 'Go premium',
           actions: [ActionPageIcon(iconPath: AssetPaths.medal)],
 
