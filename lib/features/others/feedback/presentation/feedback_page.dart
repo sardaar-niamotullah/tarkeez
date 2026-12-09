@@ -1,5 +1,7 @@
 import 'package:flutter_svg/svg.dart';
+import 'package:tarkeez/core/app/dependency_injection.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
+import 'package:tarkeez/core/services/review_service.dart';
 import 'package:tarkeez/core/shared_files/buttons/primary_button.dart';
 import 'package:tarkeez/core/shared_files/widgets/action_page_icon.dart';
 import 'package:tarkeez/core/shared_files/widgets/stand_alone_page_outer_structure.dart';
@@ -142,6 +144,7 @@ class FeedbackPage extends StatelessWidget {
           PrimaryButton(
             title: 'Review link',
             onPressed: () async {
+              await getIt<ReviewService>().markReviewed();
               await launchUrl(Uri.parse(reviewUrl), mode: .externalApplication);
             },
             backgroundColorRight: AppTheme.fireTone,

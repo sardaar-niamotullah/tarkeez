@@ -32,23 +32,34 @@ import 'package:tarkeez/features/subscription/data/repositories/subscription_rep
 final getIt = GetIt.instance;
 
 Future<void> injectDependencies() async {
-  // ── Database ─────────────────────────────────────────────────────────
+  // ── Core ─────────────────────────────────────────────────────────────
   getIt.registerLazySingleton<CurrentUser>(SupabaseCurrentUser.new);
+  getIt.registerLazySingleton<SupabaseClient>(() => Supabase.instance.client);
 
   final database = LocalDatabase(getIt<CurrentUser>());
   await database.connect();
   getIt.registerSingleton<LocalDatabase>(database);
 
-  getIt.registerLazySingleton<SupabaseClient>(() => Supabase.instance.client);
+  // ── Services ─────────────────────────────────────────────────────────
+  final soundService = SoundService();
+  unawaited(soundService.init());
+  getIt.registerSingleton<SoundService>(soundService);
 
+  getIt.registerLazySingleton<ConnectivityService>(ConnectivityService.new);
+  getIt.registerLazySingleton<ReviewService>(ReviewService.new);
+
+  // ── Auth ─────────────────────────────────────────────────────────────
   getIt.registerLazySingleton<AuthSessionService>(
     () => AuthSessionService(getIt<SupabaseClient>()),
   );
 
-  // ── Sound ────────────────────────────────────────────────────────────
-  final soundService = SoundService();
-  unawaited(soundService.init());
-  getIt.registerSingleton<SoundService>(soundService);
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(getIt<SupabaseClient>(), getIt<LocalDatabase>()),
+  );
+
+  getIt.registerLazySingleton<AuthBloc>(
+    () => AuthBloc(getIt<AuthRepository>()),
+  );
 
   // ── Preferences ──────────────────────────────────────────────────────
   getIt.registerLazySingleton<UserPreferencesCubit>(
@@ -61,9 +72,6 @@ Future<void> injectDependencies() async {
   );
 
   // ── Sync ─────────────────────────────────────────────────────────────
-  getIt.registerLazySingleton<ReviewService>(() => ReviewService());
-  getIt.registerLazySingleton<ConnectivityService>(ConnectivityService.new);
-
   getIt.registerLazySingleton<SyncRemoteSource>(
     () => SyncRemoteSource(getIt<SupabaseClient>()),
   );
@@ -92,15 +100,6 @@ Future<void> injectDependencies() async {
     AppUpdateCubit(getIt<SyncRemoteSource>(), getIt<SyncService>()),
   );
 
-  // ── Auth ────────────────────────────────────────────────────────────────
-  getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(getIt<SupabaseClient>(), getIt<LocalDatabase>()),
-  );
-
-  getIt.registerLazySingleton<AuthBloc>(
-    () => AuthBloc(getIt<AuthRepository>()),
-  );
-
   // ── Projects ─────────────────────────────────────────────────────────
   getIt.registerLazySingleton<ProjectRepository>(
     () => ProjectRepositoryImpl(getIt<LocalDatabase>()),
@@ -125,7 +124,7 @@ Future<void> injectDependencies() async {
     ),
   );
 
-  // ── Daily Rollups ────────────────────────────────────────────────────
+  // ── Daily rollups ────────────────────────────────────────────────────
   getIt.registerLazySingleton<DailyRollupRepository>(
     () => DailyRollupRepositoryImpl(getIt<LocalDatabase>()),
   );
@@ -137,7 +136,7 @@ Future<void> injectDependencies() async {
     ),
   );
 
-  // ── Project Rollups ────────────────────────────────────────────────────
+  // ── Project rollups ──────────────────────────────────────────────────
   getIt.registerLazySingleton<ProjectRollupRepository>(
     () => ProjectRollupRepositoryImpl(getIt<LocalDatabase>()),
   );
