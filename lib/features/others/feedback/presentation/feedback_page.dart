@@ -88,11 +88,13 @@ class FeedbackPage extends StatelessWidget {
     );
   }
 
-
   Widget reviewSection(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
-    final String storeName = isIOS ? 'App Store' : 'Play Store';
+    final isAndroid = Theme.of(context).platform == TargetPlatform.android;
+    final String storeName = isAndroid ? 'Play Store' : 'App Store';
+    final String reviewUrl = isAndroid
+        ? 'https://play.google.com/store/apps/details?id=dev.sardaar.tarkeez&reviewId=0'
+        : 'https://apps.apple.com/app/idSomeID';
     return Container(
       padding: .all(ContainerDesignUtils.padding),
       decoration: BoxDecoration(
@@ -140,12 +142,7 @@ class FeedbackPage extends StatelessWidget {
           PrimaryButton(
             title: 'Review link',
             onPressed: () async {
-              await launchUrl(
-                Uri.parse(
-                  'https://play.google.com/store/apps/details?id=dev.sardaar.tarkeez&reviewId=0',
-                ),
-                mode: .externalApplication,
-              );
+              await launchUrl(Uri.parse(reviewUrl), mode: .externalApplication);
             },
             backgroundColorRight: AppTheme.fireTone,
             backgroundColorLeft: AppTheme.secondary,
