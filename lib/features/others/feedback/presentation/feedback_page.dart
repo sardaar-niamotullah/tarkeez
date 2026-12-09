@@ -88,49 +88,6 @@ class FeedbackPage extends StatelessWidget {
     );
   }
 
-  Widget feedbackSection(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: .all(ContainerDesignUtils.padding),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: .topLeft,
-          end: .bottomRight,
-          colors: [
-            scheme.primaryContainer.withValues(alpha: .1),
-            scheme.primary.withValues(alpha: .1),
-          ],
-        ),
-        borderRadius: ContainerDesignUtils.allRadius,
-      ),
-      child: Column(
-        crossAxisAlignment: .start,
-        children: [
-          Text(
-            'Share your feedback',
-            style: TextUtils.title1(context, color: scheme.primary),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Your feedback matters to us. Whether it\'s a bug you\'ve noticed or an idea for improvement, your valuable feedback can help us understand what\'s working well and what needs to be improved.',
-            style: TextUtils.paragraph(context),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Please take a moment to fill out the short form below.',
-            style: TextUtils.paragraph(context),
-          ),
-          const SizedBox(height: 24),
-          PrimaryButton(
-            title: 'Form link',
-            onPressed: () {},
-            iconPath: AssetPaths.document,
-          ),
-          const SizedBox(height: 8),
-        ],
-      ),
-    );
-  }
 
   Widget reviewSection(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
