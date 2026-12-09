@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -6,30 +7,55 @@ class ReviewService {
 
   static const _countKey = 'review_session_count';
   static const _askedKey = 'review_last_asked';
-  static const _minSessions = 10;
-  static const _minDaysBetween = 120;
+  static final _minSessions = kDebugMode ? 1 : 10;
+  static final _minDaysBetween = kDebugMode ? 0 : 120;
+
+  void _log(String message) {
+    if (kDebugMode) debugPrint('⭐️[Review] $message');
+  }
 
   Future<void> onSessionSaved() async {
+    _log('onSessionSaved called');
     final prefs = await SharedPreferences.getInstance();
 
     final count = (prefs.getInt(_countKey) ?? 0) + 1;
     await prefs.setInt(_countKey, count);
-    if (count < _minSessions) return;
+    _log('session count = $count (need $_minSessions)');
+    if (count < _minSessions) {
+      _log('stopped: not enough sessions yet');
+      return;
+    }
 
     final lastMs = prefs.getInt(_askedKey);
     if (lastMs != null) {
       final days = DateTime.now()
           .difference(DateTime.fromMillisecondsSinceEpoch(lastMs))
           .inDays;
-      if (days < _minDaysBetween) return;
+      _log('last asked $days days ago (need $_minDaysBetween)');
+      if (days < _minDaysBetween) {
+        _log('stopped: asked too recently');
+        return;
+      }
+    } else {
+      _log('never asked before');
     }
 
-    if (!await _review.isAvailable()) return;
+    final available = await _review.isAvailable();
+    _log('isAvailable = $available');
+    if (!available) {
+      _log('stopped: store says review is not available on this device/build');
+      return;
+    }
 
     await prefs.setInt(_askedKey, DateTime.now().millisecondsSinceEpoch);
     await prefs.setInt(_countKey, 0);
+    _log('calling requestReview()');
     await _review.requestReview();
+    _log('requestReview() finished');
   }
 
-  Future<void> openStoreListing() => _review.openStoreListing();
+  Future<void> openStoreListing() {
+    _log('openStoreListing called');
+    return _review.openStoreListing();
+  }
 }
