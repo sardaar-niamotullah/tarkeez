@@ -3804,10 +3804,11 @@ class $$UsersTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (projectsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           LocalUser,
                           $UsersTable,
-                          LocalProject
+                          LocalProject,
+                          $ProjectsTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3818,17 +3819,16 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).projectsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                       if (sessionsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           LocalUser,
                           $UsersTable,
-                          LocalSession
+                          LocalSession,
+                          $SessionsTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3839,17 +3839,16 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).sessionsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                       if (dailyRollupsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           LocalUser,
                           $UsersTable,
-                          LocalDailyRollup
+                          LocalDailyRollup,
+                          $DailyRollupsTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3860,17 +3859,16 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).dailyRollupsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                       if (projectRollupsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           LocalUser,
                           $UsersTable,
-                          ProjectRollup
+                          ProjectRollup,
+                          $ProjectRollupsTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3881,17 +3879,16 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).projectRollupsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                       if (pendingChangesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           LocalUser,
                           $UsersTable,
-                          PendingChange
+                          PendingChange,
+                          $PendingChangesTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3902,17 +3899,16 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).pendingChangesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                       if (pullCheckpointsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           LocalUser,
                           $UsersTable,
-                          PullCheckpoint
+                          PullCheckpoint,
+                          $PullCheckpointsTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3923,17 +3919,16 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).pullCheckpointsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                       if (userPreferencesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           LocalUser,
                           $UsersTable,
-                          UserPreference
+                          UserPreference,
+                          $UserPreferencesTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3944,10 +3939,8 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).userPreferencesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                     ];
@@ -4361,18 +4354,19 @@ class $$ProjectsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (sessionsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       LocalProject,
                       $ProjectsTable,
-                      LocalSession
+                      LocalSession,
+                      $SessionsTable
                     >(
                       currentTable: table,
                       referencedTable: $$ProjectsTableReferences
                           ._sessionsRefsTable(db),
                       managerFromTypedResult: (p0) =>
                           $$ProjectsTableReferences(db, table, p0).sessionsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.projectId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'project_id',
                       typedResults: items,
                     ),
                 ];
