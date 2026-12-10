@@ -30,7 +30,9 @@ class BottomSheetWrapper extends StatelessWidget {
               const BottomSheetDragHandle(),
               const SizedBox(height: 16),
               ...contents,
-              SizedBox(height: bottomMargin),
+              SizedBox(
+                height: bottomMargin + MediaQuery.paddingOf(context).bottom,
+              ),
             ],
           ),
         ),
