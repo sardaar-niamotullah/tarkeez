@@ -1,5 +1,5 @@
 import 'package:tarkeez/core/shared_files/buttons/edge_action_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────── Reusable positioned + slide-transition shell for EdgeActionButton ──────
 class SlidingEdgeButton extends StatelessWidget {

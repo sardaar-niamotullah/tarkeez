@@ -4,7 +4,7 @@ import 'package:tarkeez/core/extensions/string_extension.dart';
 import 'package:tarkeez/core/shared_files/widgets/show_network_image.dart';
 import 'package:tarkeez/core/theme/theme.dart';
 import 'package:tarkeez/core/utils/text_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
 

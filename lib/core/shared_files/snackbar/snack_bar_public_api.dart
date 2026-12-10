@@ -1,5 +1,5 @@
 import 'package:tarkeez/core/shared_files/snackbar/snack_bar_overlay_initializer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
 import 'package:tarkeez/core/theme/theme.dart';
 

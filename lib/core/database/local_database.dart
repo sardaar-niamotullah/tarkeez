@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-import 'package:flutter/material.dart' show ThemeMode;
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:tarkeez/core/database/daos/daily_rollups_dao.dart';
 import 'package:tarkeez/core/database/daos/projects_dao.dart';
 import 'package:tarkeez/core/database/daos/sessions_dao.dart';

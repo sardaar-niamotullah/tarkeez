@@ -1,7 +1,7 @@
 import 'package:tarkeez/core/shared_files/widgets/hero_image_background_layer.dart';
 import 'package:tarkeez/core/shared_files/widgets/logo_widget.dart';
 import 'package:tarkeez/features/auth/presentation/sections/auth_bottom_cta_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AuthPage extends StatelessWidget {
   const new({super.key});

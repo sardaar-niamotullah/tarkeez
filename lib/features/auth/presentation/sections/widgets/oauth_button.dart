@@ -2,7 +2,7 @@ import 'package:tarkeez/core/app/user_data_reloader.dart';
 import 'package:tarkeez/core/routes/route_names.dart';
 import 'package:tarkeez/core/shared_files/snackbar/snack_bar_public_api.dart';
 import 'package:tarkeez/features/auth/bloc/auth_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';

@@ -1,7 +1,7 @@
 import 'package:tarkeez/core/shared_files/widgets/bottom_navigation_animated_wrapper.dart';
 import 'package:tarkeez/core/shared_files/widgets/custom_app_bar.dart';
 import 'package:tarkeez/core/shared_files/widgets/hero_image_background_layer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/utils/container_design_utils.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -22,7 +22,7 @@ class StandAlonePageOuterStructure extends StatelessWidget {
     this.hasAvatarInAppBar = false,
     this.isBackButtonEnabled = true,
   });
-  
+
   final String title;
   final List<Widget> actions;
   final Widget content;

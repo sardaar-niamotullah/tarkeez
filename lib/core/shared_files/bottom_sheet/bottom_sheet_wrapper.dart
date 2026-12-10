@@ -1,6 +1,6 @@
 import 'package:tarkeez/core/shared_files/bottom_sheet/bottom_sheet_close_button.dart';
 import 'package:tarkeez/core/shared_files/bottom_sheet/bottom_sheet_drag_handle.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/utils/container_design_utils.dart';
 
 class BottomSheetWrapper extends StatelessWidget {

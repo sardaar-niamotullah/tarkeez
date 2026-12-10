@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
 
 class HeroImageBackgroundLayer extends StatelessWidget {
@@ -18,11 +18,7 @@ class HeroImageBackgroundLayer extends StatelessWidget {
       child: Stack(
         fit: .expand,
         children: [
-          Image.asset(
-            fit: boxFit,
-            AssetPaths.heroImage,
-            alignment: .topCenter,
-          ),
+          Image.asset(fit: boxFit, AssetPaths.heroImage, alignment: .topCenter),
           // Color overlay
           Container(
             color:

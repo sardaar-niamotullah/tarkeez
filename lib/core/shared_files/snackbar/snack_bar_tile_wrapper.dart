@@ -1,7 +1,7 @@
 import 'package:tailwind_breakpoints/tailwind_breakpoints.dart';
 import 'package:tarkeez/core/constants/widget_measurement_consts.dart';
 import 'package:tarkeez/core/shared_files/snackbar/snack_bar_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/utils/max_width_box.dart';
 
 class SnackBarTileWrapper extends StatefulWidget {
@@ -18,7 +18,7 @@ class SnackBarTileWrapper extends StatefulWidget {
     required this.textColor,
     required this.iconColor,
   });
-  
+
   final String? title;
   final String message;
   final String iconPath;

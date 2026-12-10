@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tarkeez/core/constants/app_limits.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
 import 'package:tarkeez/core/shared_files/bottom_sheet/bottom_sheet_wrapper.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:tarkeez/core/shared_files/buttons/primary_button.dart';
 import 'package:tarkeez/core/shared_files/buttons/primary_icon_button.dart';
 import 'package:tarkeez/core/shared_files/cubits/navigation_cubit.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/theme/theme.dart';
 
 class PausePlayButton extends StatelessWidget {
@@ -8,10 +8,10 @@ class PausePlayButton extends StatelessWidget {
     required this.onTap,
     this.pauses = false,
   });
-  
+
   final bool isRunning;
   final VoidCallback onTap;
-    final bool pauses;
+  final bool pauses;
 
   @override
   Widget build(BuildContext context) {

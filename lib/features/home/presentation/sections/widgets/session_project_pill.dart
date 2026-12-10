@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/constants/project_colors.dart';
 import 'package:tarkeez/core/theme/theme.dart';
 import 'package:tarkeez/core/utils/container_design_utils.dart';
@@ -6,7 +6,12 @@ import 'package:tarkeez/core/utils/text_utils.dart';
 import 'package:tarkeez/features/projects/data/models/project_model.dart';
 
 class SessionProjectPill extends StatelessWidget {
-  const new({super.key, this.project, this.width = 116, this.alignment = .center});
+  const new({
+    super.key,
+    this.project,
+    this.width = 116,
+    this.alignment = .center,
+  });
   final ProjectModel? project;
   final double width;
   final Alignment alignment;

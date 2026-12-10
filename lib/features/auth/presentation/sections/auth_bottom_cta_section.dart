@@ -7,7 +7,7 @@ import 'package:tarkeez/core/utils/primary_page_margin.dart';
 import 'package:tarkeez/core/utils/rich_text_utils.dart';
 import 'package:tarkeez/core/utils/text_utils.dart';
 import 'package:tarkeez/features/auth/presentation/sections/widgets/oauth_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class AuthBottomCTASection extends StatelessWidget {

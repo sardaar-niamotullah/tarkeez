@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/shared_files/widgets/section_overlay_lock_message_box.dart';
 import 'package:tarkeez/core/utils/container_design_utils.dart';
 

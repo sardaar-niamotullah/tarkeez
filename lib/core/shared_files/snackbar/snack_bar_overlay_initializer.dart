@@ -1,5 +1,5 @@
 import 'package:tarkeez/core/shared_files/snackbar/snack_bar_tile_wrapper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void snackBarOverlayInitializer(
   BuildContext context, {

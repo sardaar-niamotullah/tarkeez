@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/shared_files/enums/user_preference_enums.dart';
 
 class AppTheme {

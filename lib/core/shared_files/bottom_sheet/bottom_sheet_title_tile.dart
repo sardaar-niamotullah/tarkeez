@@ -1,9 +1,9 @@
 import 'package:tarkeez/core/utils/text_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 
 class BottomSheetTitleTile extends StatelessWidget {
-    const new({
+  const new({
     super.key,
     required this.title,
     required this.iconPath,
@@ -11,8 +11,6 @@ class BottomSheetTitleTile extends StatelessWidget {
   });
   final String title, iconPath;
   final double iconSize;
-
-
 
   @override
   Widget build(BuildContext context) {

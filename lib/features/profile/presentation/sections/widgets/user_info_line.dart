@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:tarkeez/core/utils/container_design_utils.dart';
 import 'package:tarkeez/core/utils/text_utils.dart';
@@ -30,9 +30,8 @@ class UserInfoLine extends StatelessWidget {
                 height: 16,
                 width: 16,
                 colorFilter: .mode(
-                  Theme.of(
-                    context,
-                  ).colorScheme.onTertiary.withValues(alpha: 0.8),
+                  Theme.of(context).colorScheme.onTertiary
+                      .withValues(alpha: 0.8),
                   .srcIn,
                 ),
               ),
