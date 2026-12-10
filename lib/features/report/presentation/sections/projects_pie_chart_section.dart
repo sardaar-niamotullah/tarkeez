@@ -114,7 +114,7 @@ class ProjectsPieChartSection extends StatelessWidget {
                             child: SizedBox(
                               height: context.sm ? 360 : 200,
                               child: Stack(
-                                alignment: Alignment.center,
+                                alignment: .center,
                                 children: [
                                   CoreProjectPieChart(
                                     projectDurations: projectDurations,

@@ -39,7 +39,7 @@ class _CoreProjectPieChartState extends State<CoreProjectPieChart> {
       PieChartData(
         sectionsSpace: 4,
         centerSpaceRadius: centerRadius,
-        borderData: FlBorderData(show: true),
+        borderData: FlBorderData(show: false),
         sections: _showingSections(
           widget.projectDurations,
           totalSeconds,
