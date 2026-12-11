@@ -10,7 +10,7 @@ config_name:
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # Before every release, don't forget to update the splash logo based on the target device.
-version: 1.0.0+9
+version: 1.0.0+10
 
 environment:
   sdk: ^3.13.2
