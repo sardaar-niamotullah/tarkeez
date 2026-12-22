@@ -2,16 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 
 class BottomNavBarIcon extends StatelessWidget {
-  final String iconPath;
-  final bool isActive;
-  final double size;
-
-  const BottomNavBarIcon({
+  const new({
     super.key,
     required this.iconPath,
     required this.isActive,
     this.size = 24,
   });
+  
+  final String iconPath;
+  final bool isActive;
+  final double size;
 
   @override
   Widget build(BuildContext context) {

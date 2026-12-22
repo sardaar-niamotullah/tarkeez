@@ -8,6 +8,7 @@ import 'package:tarkeez/features/home/presentation/sections/widgets/bottom_nav_b
 
 class MainBottomNavBar extends StatelessWidget {
   const new({super.key, required this.onMenuTap, required this.isMenuOpen});
+  
   final VoidCallback onMenuTap;
   final bool isMenuOpen;
 
