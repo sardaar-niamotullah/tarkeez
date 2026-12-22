@@ -1,9 +1,10 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tailwind_breakpoints/tailwind_breakpoints.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
 import 'package:tarkeez/core/shared_files/cubits/navigation_cubit.dart';
-import 'package:tarkeez/features/settings/presentation/settings_bottom_sheet.dart';
+import 'package:tarkeez/core/theme/theme.dart';
 
 class LiquidGlassNavBar extends StatelessWidget {
   const new({super.key, required this.onMenuTap, required this.isMenuOpen});
@@ -20,19 +21,20 @@ class LiquidGlassNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final count = _tabs.length;
+    final tabs = [..._tabs, if (context.sm) AssetPaths.hamburger];
     final scheme = Theme.of(context).colorScheme;
-    final selectedIndex = context.watch<NavigationCubit>().currentIndex;
+    final tabIndex = context.watch<NavigationCubit>().currentIndex;
+    final selectedIndex = isMenuOpen && context.sm ? 4 : tabIndex;
 
     return Material(
-      color: scheme.onSurface,
-      borderRadius: .circular(100),
+      color: scheme.primary,
+      borderRadius: .circular(110),
       clipBehavior: .antiAlias,
       child: Padding(
-        padding: const .symmetric(horizontal: 16, vertical: 8),
+        padding: const .all(6),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final segmentWidth = constraints.maxWidth / count;
+            final segmentWidth = constraints.maxWidth / tabs.length;
 
             return Stack(
               children: [
@@ -52,21 +54,15 @@ class LiquidGlassNavBar extends StatelessWidget {
                 ),
                 Row(
                   children: [
-                    for (var index = 0; index < _tabs.length; index++)
+                    for (var index = 0; index < tabs.length; index++)
                       Expanded(
                         child: MouseRegion(
                           cursor: SystemMouseCursors.click,
                           child: GestureDetector(
                             behavior: .opaque,
                             onTap: () {
-                              if (index == 2) {
-                                showModalBottomSheet(
-                                  context: context,
-                                  isScrollControlled: true,
-                                  useSafeArea: true,
-                                  builder: (context) =>
-                                      const SettingsBottomSheet(),
-                                );
+                              if (index == 4) {
+                                onMenuTap();
                                 return;
                               }
 
@@ -75,12 +71,10 @@ class LiquidGlassNavBar extends StatelessWidget {
                               );
                             },
                             child: _Label(
-                              iconPath: _tabs[index],
+                              iconPath: tabs[index],
                               active: index == selectedIndex,
                               activeColor: scheme.primary,
-                              inactiveColor: scheme.onTertiary.withValues(
-                                alpha: .9,
-                              ),
+                              inactiveColor: AppTheme.white,
                             ),
                           ),
                         ),
@@ -114,7 +108,7 @@ class _Label extends StatelessWidget {
     final targetColor = active ? activeColor : inactiveColor;
 
     return SizedBox(
-      height: 48,
+      height: 36,
       width: .infinity,
       child: Center(
         child: AnimatedScale(
@@ -128,8 +122,6 @@ class _Label extends StatelessWidget {
             builder: (context, color, child) {
               return SvgPicture.asset(
                 iconPath,
-                width: 26,
-                height: 26,
                 colorFilter: ColorFilter.mode(color ?? targetColor, .srcIn),
               );
             },

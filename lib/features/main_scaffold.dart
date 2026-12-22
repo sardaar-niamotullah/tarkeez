@@ -4,7 +4,7 @@ import 'package:tailwind_breakpoints/tailwind_breakpoints.dart';
 import 'package:tarkeez/core/constants/app_limits.dart';
 import 'package:tarkeez/core/shared_files/cubits/navigation_cubit.dart';
 import 'package:tarkeez/core/shared_files/snackbar/snack_bar_public_api.dart';
-import 'package:tarkeez/core/shared_files/widgets/main_bottom_nav_bar.dart';
+import 'package:tarkeez/core/shared_files/widgets/liquid_glass_nav_bar.dart';
 import 'package:tarkeez/core/shared_files/widgets/main_navigation_rail.dart';
 import 'package:tarkeez/features/home/presentation/home_tab.dart';
 import 'package:tarkeez/features/home/presentation/sections/app_drawer.dart';
@@ -77,30 +77,41 @@ class _MainScaffoldState extends State<MainScaffold> {
         endDrawer: const AppDrawer(),
         onEndDrawerChanged: (isOpen) => setState(() => _isDrawerOpen = isOpen),
 
-        // ────────────────────────────────────────────────────────────
-        // Bottom nav bar (small screens only)
-        // ────────────────────────────────────────────────────────────
-        bottomNavigationBar: context.md
-            ? null
-            : MainBottomNavBar(
-                onMenuTap: _openEndDrawer,
-                isMenuOpen: _isDrawerOpen,
-              ),
-
-        // ────────────────────────────────────────────────────────────
-        // Body (rail on wide screens + tabs)
-        // ────────────────────────────────────────────────────────────
-        body: Row(
+        body: Stack(
           children: [
-            if (context.md)
-              MainNavigationRail(
-                onMenuTap: _openEndDrawer,
-                isMenuOpen: _isDrawerOpen,
-                showMenu: true,
-              ),
-            Expanded(
-              child: IndexedStack(index: currentIndex, children: _tabs),
+            // ────────────────────────────────────────────────────────────
+            // Rail (wide screens) + tabs
+            // ────────────────────────────────────────────────────────────
+            Row(
+              children: [
+                if (context.md)
+                  MainNavigationRail(
+                    onMenuTap: _openEndDrawer,
+                    isMenuOpen: _isDrawerOpen,
+                    showMenu: true,
+                  ),
+                Expanded(
+                  child: IndexedStack(index: currentIndex, children: _tabs),
+                ),
+              ],
             ),
+
+            // ────────────────────────────────────────────────────────────
+            // Floating nav bar (small screens only)
+            // ────────────────────────────────────────────────────────────
+            if (!context.md)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: SafeArea(
+                  minimum: const .fromLTRB(16, 0, 16, 24),
+                  child: LiquidGlassNavBar(
+                    onMenuTap: _openEndDrawer,
+                    isMenuOpen: _isDrawerOpen,
+                  ),
+                ),
+              ),
           ],
         ),
       ),
