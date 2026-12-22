@@ -42,8 +42,12 @@ class _MainScaffoldState extends State<MainScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final currentIndex = context.watch<NavigationCubit>().currentIndex;
     final scheme = Theme.of(context).colorScheme;
+    final currentIndex = context.watch<NavigationCubit>().currentIndex;
+    final isMobile = {
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    }.contains(Theme.of(context).platform);
 
     return MultiBlocListener(
       listeners: [
@@ -101,15 +105,12 @@ class _MainScaffoldState extends State<MainScaffold> {
             // ────────────────────────────────────────────────────────────
             if (!context.md)
               Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: SafeArea(
-                  minimum: const .fromLTRB(16, 0, 16, 24),
-                  child: LiquidGlassNavBar(
-                    onMenuTap: _openEndDrawer,
-                    isMenuOpen: _isDrawerOpen,
-                  ),
+                left: 16,
+                right: 16,
+                bottom: isMobile ? MediaQuery.paddingOf(context).bottom : 16,
+                child: LiquidGlassNavBar(
+                  onMenuTap: _openEndDrawer,
+                  isMenuOpen: _isDrawerOpen,
                 ),
               ),
           ],

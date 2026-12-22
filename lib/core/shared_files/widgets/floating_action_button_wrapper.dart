@@ -8,6 +8,11 @@ class FloatingActionButtonWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = {
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    }.contains(Theme.of(context).platform);
+
     return Positioned.fill(
       child: Align(
         alignment: .bottomCenter,
@@ -16,7 +21,16 @@ class FloatingActionButtonWrapper extends StatelessWidget {
           child: Align(
             alignment: .bottomRight,
             child: Padding(
-              padding: .only(right: 16, bottom: context.md ? 32 : 92),
+              padding: .only(
+                right: 16,
+                bottom: context.md
+                    ? isMobile
+                          ? MediaQuery.paddingOf(context).bottom + 32
+                          : 32
+                    : isMobile
+                    ? MediaQuery.paddingOf(context).bottom + 80
+                    : 92,
+              ),
               child: actionButton,
             ),
           ),
