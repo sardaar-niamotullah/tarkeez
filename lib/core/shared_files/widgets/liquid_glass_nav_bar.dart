@@ -115,7 +115,7 @@ class _Label extends StatelessWidget {
     final targetColor = active ? activeColor : inactiveColor;
 
     return SizedBox(
-      height: 36,
+      height: 42,
       width: .infinity,
       child: Center(
         child: AnimatedScale(
@@ -129,6 +129,7 @@ class _Label extends StatelessWidget {
             builder: (context, color, child) {
               return SvgPicture.asset(
                 iconPath,
+                height: 26,
                 colorFilter: ColorFilter.mode(color ?? targetColor, .srcIn),
               );
             },
