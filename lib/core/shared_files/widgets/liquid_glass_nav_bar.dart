@@ -4,7 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tailwind_breakpoints/tailwind_breakpoints.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
 import 'package:tarkeez/core/shared_files/cubits/navigation_cubit.dart';
+import 'package:tarkeez/core/shared_files/widgets/hero_image_background_layer.dart';
 import 'package:tarkeez/core/theme/theme.dart';
+import 'package:tarkeez/core/utils/container_design_utils.dart';
 
 class LiquidGlassNavBar extends StatelessWidget {
   const new({super.key, required this.onMenuTap, required this.isMenuOpen});
@@ -28,63 +30,68 @@ class LiquidGlassNavBar extends StatelessWidget {
 
     return Material(
       color: scheme.primary,
-      borderRadius: .circular(110),
+      borderRadius: ContainerDesignUtils.allRadius,
       clipBehavior: .antiAlias,
-      child: Padding(
-        padding: const .all(6),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final segmentWidth = constraints.maxWidth / tabs.length;
+      child: Stack(
+        children: [
+          const Positioned.fill(child: HeroImageBackgroundLayer()),
+          Padding(
+            padding: const .all(4),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final segmentWidth = constraints.maxWidth / tabs.length;
 
-            return Stack(
-              children: [
-                AnimatedPositioned(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeInOut,
-                  left: segmentWidth * selectedIndex,
-                  top: 0,
-                  bottom: 0,
-                  width: segmentWidth,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: scheme.surface,
-                      borderRadius: .circular(100),
-                    ),
-                  ),
-                ),
-                Row(
+                return Stack(
                   children: [
-                    for (var index = 0; index < tabs.length; index++)
-                      Expanded(
-                        child: MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: GestureDetector(
-                            behavior: .opaque,
-                            onTap: () {
-                              if (index == 4) {
-                                onMenuTap();
-                                return;
-                              }
-
-                              context.read<NavigationCubit>().navigateTo(
-                                NavigationTab.values[index],
-                              );
-                            },
-                            child: _Label(
-                              iconPath: tabs[index],
-                              active: index == selectedIndex,
-                              activeColor: scheme.primary,
-                              inactiveColor: AppTheme.white,
-                            ),
-                          ),
+                    AnimatedPositioned(
+                      duration: const Duration(milliseconds: 200),
+                      curve: Curves.easeInOut,
+                      left: segmentWidth * selectedIndex,
+                      top: 0,
+                      bottom: 0,
+                      width: segmentWidth,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: scheme.onSurface.withValues(alpha: .975),
+                          borderRadius: ContainerDesignUtils.allRadius,
                         ),
                       ),
+                    ),
+                    Row(
+                      children: [
+                        for (var index = 0; index < tabs.length; index++)
+                          Expanded(
+                            child: MouseRegion(
+                              cursor: SystemMouseCursors.click,
+                              child: GestureDetector(
+                                behavior: .opaque,
+                                onTap: () {
+                                  if (index == 4) {
+                                    onMenuTap();
+                                    return;
+                                  }
+
+                                  context.read<NavigationCubit>().navigateTo(
+                                    NavigationTab.values[index],
+                                  );
+                                },
+                                child: _Label(
+                                  iconPath: tabs[index],
+                                  active: index == selectedIndex,
+                                  activeColor: scheme.primary,
+                                  inactiveColor: AppTheme.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ],
-                ),
-              ],
-            );
-          },
-        ),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

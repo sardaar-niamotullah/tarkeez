@@ -86,7 +86,7 @@ class HomeTab extends StatelessWidget {
           ],
         ),
         if (!isPremiumUser)
-          const FloatingActionButtonWrapper(actionButton: GoPremiumButton()),
+        const FloatingActionButtonWrapper(actionButton: GoPremiumButton()),
       ],
     );
   }

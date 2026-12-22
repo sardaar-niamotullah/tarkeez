@@ -2,13 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tarkeez/core/constants/asset_paths.dart';
 
 class HeroImageBackgroundLayer extends StatelessWidget {
-  final Color? fillColor;
-  final BoxFit? boxFit;
-  const HeroImageBackgroundLayer({
+  const new({
     super.key,
     this.fillColor,
     this.boxFit = .fitWidth,
   });
+
+  final Color? fillColor;
+  final BoxFit? boxFit;
 
   @override
   Widget build(BuildContext context) {

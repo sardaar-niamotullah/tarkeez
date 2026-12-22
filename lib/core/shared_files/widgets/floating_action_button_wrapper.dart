@@ -16,7 +16,7 @@ class FloatingActionButtonWrapper extends StatelessWidget {
           child: Align(
             alignment: .bottomRight,
             child: Padding(
-              padding: .only(right: 16, bottom: context.md ? 32 : 16),
+              padding: .only(right: 16, bottom: context.md ? 32 : 92),
               child: actionButton,
             ),
           ),
